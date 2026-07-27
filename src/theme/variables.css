@@ -1,2 +1,458 @@
-/* For information on how to create your own theme, please refer to:
-http://ionicframework.com/docs/theming/ */
+:root {
+  --nay-purple: #7749a6;
+  --nay-blue: #3b82f6;
+  --nay-card-bg: #f2f2f5;
+}
+
+.nay-header ion-toolbar {
+  --background: var(--nay-purple);
+  --color: #ffffff;
+}
+
+.nay-title {
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.nay-card {
+  background-color: var(--nay-card-bg);
+  border-radius: 24px;
+  padding: 24px 18px;
+  margin: 20px auto;
+  max-width: 400px;
+}
+
+.nay-input-item {
+  --background: #ffffff;
+  --border-radius: 12px;
+  margin-bottom: 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.nay-btn-primary {
+  --background: var(--nay-blue);
+  --border-radius: 25px;
+  font-weight: 600;
+  text-transform: none;
+  height: 48px;
+}
+
+.nay-link {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.nay-forgot-link {
+  color: #4b5563;
+  font-style: italic;
+  font-size: 0.85rem;
+  text-decoration: none;
+}/* Importamos la fuente solicitada */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&display=swap');
+
+/* Fondo general de la pantalla */
+.bienvenida-content {
+  --background: #F6F6F0; 
+}
+
+.bienvenida-background {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden; /* Evita cualquier scroll accidental */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- ESTILOS COMUNES PARA LAS FIGURAS DE FONDO --- */
+.bg-shape {
+  position: absolute;
+  z-index: 1; 
+}
+
+/* Esquinas Superiores */
+.shape-top-left-back {
+  width: 35vw;
+  height: 15vh;
+  left: -5vw;
+  top: -5vh;
+  background: #7554A0;
+  border-radius: 38px;
+}
+
+.shape-top-left-front {
+  width: 40vw;
+  height: 18vh;
+  left: 5vw;
+  top: 8vh;
+  background: rgba(117, 84, 160, 0.88);
+  border-radius: 31px;
+}
+
+.shape-top-right {
+  width: 25vw;
+  height: 16vh;
+  right: -5vw;
+  top: -4vh;
+  background: rgba(117, 84, 160, 0.88);
+  border-radius: 31px;
+}
+
+/* Bordes Laterales Medios */
+.shape-mid-left-top {
+  width: 45vw;
+  height: 20vh;
+  left: -20vw;
+  top: 30vh;
+  background: rgba(117, 84, 160, 0.81);
+  border-radius: 30px;
+}
+
+.shape-mid-left-bottom {
+  width: 45vw;
+  height: 28vh;
+  left: -25vw;
+  top: 55vh;
+  background: rgba(117, 84, 160, 0.94);
+  border-radius: 31px;
+}
+
+.shape-mid-right {
+  width: 40vw;
+  height: 30vh;
+  right: -15vw;
+  top: 50vh;
+  background: rgba(117, 84, 160, 0.83);
+  border-radius: 30px;
+}
+
+/* Borde Inferior */
+.shape-bottom {
+  width: 70vw;
+  height: 30vh;
+  bottom: -10vh;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #7554A0;
+  border-radius: 40px;
+}
+
+
+/* --- ESTILOS PARA EL CONTENIDO CENTRAL --- */
+.content-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  position: relative;
+  z-index: 10; 
+}
+
+/* Contenedor blanco borroso */
+.logo-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 90vw; /* Escala al 90% del ancho del celular */
+  max-width: 425px; 
+  height: 76px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(4px);
+  border-radius: 38px;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05); /* Sutil sombra para resaltar */
+}
+
+.flex-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* --- LOGO "N" CREADO CON CSS --- */
+.css-logo {
+  position: relative;
+  width: 44px;
+  height: 42px;
+}
+
+/* Propiedades compartidas para los pilares de la 'N' */
+.n-left, .n-right, .n-diagonal {
+  position: absolute;
+  border-radius: 10px;
+  /* Degradado inspirado en tu imagen (Morado a Verde Agua) */
+  background: linear-gradient(160deg, #512B81 0%, #7C81AD 40%, #35A29F 100%);
+}
+
+.n-left {
+  width: 12px;
+  height: 36px;
+  left: 0;
+  bottom: 0;
+}
+
+.n-right {
+  width: 12px;
+  height: 36px;
+  right: 0;
+  top: 0;
+}
+
+.n-diagonal {
+  width: 12px;
+  height: 46px;
+  left: 16px;
+  top: -2px;
+  transform: rotate(-35deg);
+  /* Degradado invertido para darle profundidad */
+  background: linear-gradient(160deg, #35A29F 0%, #7C81AD 60%, #512B81 100%);
+  z-index: 2; /* Para que pase por encima de los pilares */
+}
+
+/* --- TEXTOS --- */
+.logo-text {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: clamp(32px, 8vw, 48px); /* Texto fluido: se achica en celulares pequeños */
+  color: #412368;
+  margin: 0;
+}
+
+.subtitle-text {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: clamp(16px, 4vw, 20px);
+  color: #000000;
+  margin: 0;
+  text-align: center;
+}
+/* Importar la fuente Poppins si no está ya de forma global */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400&display=swap');
+
+.login-content {
+  --background: #FFFFFF;
+}
+
+/* --- ESTILOS DEL ENCABEZADO MORADO --- */
+.top-header {
+  width: 100%;
+  height: 100px;
+  background: #8158B7;
+  display: flex;
+  align-items: center;
+  padding-left: 24px;
+}
+
+.header-title {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 36px;
+  color: #FFFFFF;
+  margin: 0;
+  margin-top: 10px; /* Centrado visual fino */
+}
+
+
+
+/* Importamos fuentes para igualar el diseño */
+@import url('https://fonts.googleapis.com/css2?family=Actor&family=Poppins:wght@400&display=swap');
+
+.registro-content {
+  --background: #FFFFFF;
+}
+
+/* --- ENCABEZADO --- */
+.top-header {
+  width: 100%;
+  height: 100px;
+  background: #8158B7;
+  display: flex;
+  align-items: center;
+  padding-left: 24px;
+}
+
+.header-title {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 36px;
+  color: #FFFFFF;
+  margin: 0;
+  margin-top: 10px; /* Ajuste sutil para centrar visualmente */
+}
+
+/* --- CONTENEDOR DEL FORMULARIO --- */
+.main-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px; /* Espaciado lateral para pantallas pequeñas */
+}
+
+.form-card {
+  width: 100%;
+  max-width: 360px; /* Ancho máximo similar a tu diseño original */
+  /* Reemplazamos 'opacity: 0.5' por 'rgba' para que los textos no se vuelvan transparentes */
+  background: rgba(233, 232, 232, 0.6); 
+  border-radius: 47px;
+  padding: 35px 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px; /* Espacio uniforme entre los elementos */
+}
+
+/* --- CAMPOS DE TEXTO --- */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* Espacio entre el label y el input */
+}
+
+.input-group label {
+  font-family: 'Sansation', 'Trebuchet MS', sans-serif;
+  font-size: 18px;
+  color: #000000;
+  margin-left: 5px;
+}
+
+.custom-input {
+  width: 100%;
+  height: 38px;
+  background: #FFFFFF;
+  border: none;
+  border-radius: 60px;
+  padding: 0 15px;
+  font-size: 16px;
+  outline: none;
+}
+
+/* --- BOTÓN DE REGISTRO --- */
+.btn-register {
+  width: 100%;
+  height: 42px;
+  background: #3B7CD7;
+  border-radius: 51px;
+  border: none;
+  color: #FFFFFF;
+  font-family: 'Actor', sans-serif;
+  font-size: 22px;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-register:active {
+  opacity: 0.8;
+}
+
+/* --- SEPARADOR Y PIE DE PÁGINA --- */
+.divider {
+  width: 100%;
+  border: none;
+  border-top: 1px solid #000000;
+  margin: 10px 0 5px 0;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px;
+}
+
+/* Estilo para simular la fuente Gveret Levin que se ve cursiva en tu imagen */
+.text-normal, .text-link {
+  font-family: 'Gveret Levin', 'Comic Sans MS', cursive;
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.text-normal {
+  color: #000000;
+}
+
+.text-link {
+  color: #085182;
+  cursor: pointer;
+  text-decoration: underline transparent;
+  transition: color 0.2s;
+}
+
+.text-link:active {
+  color: #3B7CD7;
+}
+
+
+/* Importación de fuente personalizada si aplica */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+/* Configuración de la página */
+.mensaje-page {
+  background: #FFFFFF;
+}
+
+/* Header de 100px con fondo púrpura #8158B7 */
+.custom-header {
+  height: 100px;
+}
+
+.custom-toolbar {
+  --background: #8158B7;
+  --border-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+}
+
+.header-title {
+  color: #FFFFFF;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 36px;
+  line-height: 54px;
+  text-align: left;
+}
+
+/* Contenido centrado vertical y horizontalmente */
+.custom-content {
+  --background: #FFFFFF;
+}
+
+.center-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+/* Pastilla / Botón contenedor */
+.welcome-pill {
+  width: 100%;
+  max-width: 337px;
+  height: 45px;
+  background: rgba(217, 217, 217, 0.3); /* #D9D9D9 con opacidad 0.3 */
+  border-radius: 62px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 15px;
+}
+
+/* Texto interno de bienvenida */
+.welcome-text {
+  font-family: 'Gveret Levin', 'Poppins', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 26px;
+  color: #000000;
+  text-align: center;
+}
